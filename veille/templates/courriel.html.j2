@@ -1,0 +1,154 @@
+{% set noir = "#111111" %}{% set orange = "#D64D0E" %}{% set orange_texte = "#C2410C" %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille lobbyisme - {{ date_long }}</title>
+</head>
+<body style="margin:0;padding:0;background:#FFFFFF;font-family:Arial,sans-serif;color:{{ noir }};">
+<table role="presentation" width="750" cellspacing="0" cellpadding="0" border="0" style="width:750px;max-width:750px;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;line-height:1.45;color:{{ noir }};">
+
+{# En-tête TACT #}
+<tr><td>
+<table role="presentation" width="750" cellspacing="0" cellpadding="0" border="0" bgcolor="{{ noir }}" style="background:{{ noir }};">
+<tr>
+<td width="46" height="110" align="center" valign="middle" style="padding-left:20px;font-family:Arial,sans-serif;font-size:15px;line-height:17px;font-weight:bold;color:#FFFFFF;">T<br>A<br>C<br>T</td>
+<td width="22" style="font-size:0;line-height:0;">&nbsp;</td>
+<td width="2" bgcolor="{{ orange }}" style="background:{{ orange }};font-size:0;line-height:0;">&nbsp;</td>
+<td valign="middle" style="padding-left:26px;font-family:Arial,sans-serif;font-size:26px;color:#FFFFFF;">Veille lobbyisme</td>
+<td align="right" valign="middle" style="padding-right:30px;font-family:Arial,sans-serif;color:#FFFFFF;">
+<div style="font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;">Carrefour Lobby Québec</div>
+<div style="font-size:12px;color:#BDBDBD;">Relevé du {{ date_long }}</div>
+</td>
+</tr>
+</table>
+</td></tr>
+
+{# L'essentiel #}
+<tr><td style="padding:22px 28px 0 28px;">
+<div style="font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:{{ orange_texte }};padding-bottom:8px;">L'essentiel</div>
+<ul style="margin:0 0 0 20px;padding:0;">
+{% for ligne in s.essentiel %}<li style="margin:0 0 6px 0;">{{ ligne|safe }}</li>
+{% endfor %}
+</ul>
+</td></tr>
+
+{# Indicateurs #}
+<tr><td style="padding:16px 28px 0 28px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+<td width="25%" bgcolor="{{ noir }}" style="background:{{ noir }};padding:12px;color:#FFFFFF;"><div style="font-size:24px;font-weight:bold;">{{ r.nouveaux|length }}</div><div style="font-size:12px;color:#D9D9D9;">nouveaux mandats</div></td>
+<td width="8" style="font-size:0;">&nbsp;</td>
+<td width="25%" bgcolor="#FBE3D6" style="background:#FBE3D6;padding:12px;"><div style="font-size:24px;font-weight:bold;color:#9A3412;">{{ s.nb_internes }}</div><div style="font-size:12px;color:#7C2D12;">démarches internes</div></td>
+<td width="8" style="font-size:0;">&nbsp;</td>
+<td width="25%" style="border:1px solid #DDDDDD;padding:12px;"><div style="font-size:24px;font-weight:bold;">{{ r.mises_a_jour|length }}</div><div style="font-size:12px;color:#555555;">mises à jour</div></td>
+<td width="8" style="font-size:0;">&nbsp;</td>
+<td width="25%" style="border:1px solid #DDDDDD;padding:12px;"><div style="font-size:24px;font-weight:bold;">{{ s.nb_pertinents }}</div><div style="font-size:12px;color:#555555;">pertinents pour TACT ★</div></td>
+</tr></table>
+</td></tr>
+
+{# Les dossiers à retenir #}
+{% if s.dossiers %}
+<tr><td style="padding:26px 28px 0 28px;">
+<div style="font-size:17px;font-weight:bold;border-bottom:1px solid #E3E3E3;padding-bottom:6px;">Les {{ s.dossiers|length }} dossiers à retenir</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+{% for d in s.dossiers %}
+<tr>
+<td width="28" valign="top" style="padding:10px 0;font-size:20px;font-weight:bold;color:{{ orange }};{% if not loop.last %}border-bottom:1px solid #EEEEEE;{% endif %}">{{ loop.index }}</td>
+<td valign="top" style="padding:10px 12px 10px 0;{% if not loop.last %}border-bottom:1px solid #EEEEEE;{% endif %}">
+<a href="{{ d.url }}" style="color:{{ noir }};text-decoration:none;font-weight:bold;">{{ d.titre }}</a><br>
+<span style="font-size:13px;color:#333333;">{{ d.texte }}</span></td>
+<td width="90" align="right" valign="top" style="padding:12px 0;{% if not loop.last %}border-bottom:1px solid #EEEEEE;{% endif %}">
+{% set fond = {"Occasion": "#FBE3D6", "Concurrent": noir}.get(d.etiquette, "#EDEDED") %}
+{% set encre = {"Occasion": "#9A3412", "Concurrent": "#FFFFFF"}.get(d.etiquette, "#333333") %}
+<span style="background:{{ fond }};color:{{ encre }};font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;padding:3px 7px;white-space:nowrap;">{{ d.etiquette }}</span></td>
+</tr>
+{% endfor %}
+</table>
+</td></tr>
+{% endif %}
+
+{# Graphiques #}
+<tr><td style="padding:26px 28px 0 28px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+<td width="50%" valign="top" style="padding-right:12px;">
+<div style="font-size:14px;font-weight:bold;padding-bottom:8px;">Mandats par thème</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+{% for b in themes %}
+<tr>
+<td width="130" style="font-size:12px;padding:3px 6px 3px 0;"><a href="{{ lien(vue='tous', theme=b.nom) }}" style="color:{{ noir }};text-decoration:none;">{{ b.nom }}</a></td>
+<td style="padding:3px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#F0F0F0"><tr><td width="{{ b.pct }}%" height="12" bgcolor="{{ noir }}" style="background:{{ noir }};font-size:0;line-height:0;">&nbsp;</td><td style="font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+<td width="20" align="right" style="font-size:12px;font-weight:bold;padding:3px 0 3px 6px;">{{ b.n }}</td>
+</tr>
+{% endfor %}
+</table>
+</td>
+<td width="50%" valign="top" style="padding-left:12px;">
+<div style="font-size:14px;font-weight:bold;padding-bottom:8px;">Institutions les plus visées</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+{% for b in institutions %}
+<tr>
+<td width="130" style="font-size:12px;padding:3px 6px 3px 0;">{{ b.nom }}</td>
+<td style="padding:3px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#F0F0F0"><tr><td width="{{ b.pct }}%" height="12" bgcolor="{{ noir }}" style="background:{{ noir }};font-size:0;line-height:0;">&nbsp;</td><td style="font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+<td width="20" align="right" style="font-size:12px;font-weight:bold;padding:3px 0 3px 6px;">{{ b.n }}</td>
+</tr>
+{% endfor %}
+</table>
+</td>
+</tr></table>
+</td></tr>
+
+{# Tendance sur 30 jours #}
+{% if histo_utile %}
+<tr><td style="padding:22px 28px 0 28px;">
+<div style="font-size:14px;font-weight:bold;padding-bottom:8px;">Nouveaux mandats, 30 derniers jours</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+{% for j in histo %}<td valign="bottom" align="center" style="padding:0 1px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td height="{{ j.h if j.h else 1 }}" bgcolor="{{ orange if loop.last else (noir if j.n else '#E3E3E3') }}" style="font-size:0;line-height:0;">&nbsp;</td></tr></table></td>{% endfor %}
+</tr></table>
+<div style="font-size:11px;color:#555555;padding-top:4px;">Du {{ date_fr(histo[0].d, court=True) }} au {{ date_fr(histo[-1].d, court=True) }}</div>
+</td></tr>
+{% endif %}
+
+{# Mandats pertinents #}
+<tr><td style="padding:26px 28px 0 28px;">
+<div style="font-size:17px;font-weight:bold;border-bottom:1px solid #E3E3E3;padding-bottom:6px;">Nouveaux mandats pertinents pour TACT</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size:13px;">
+<tr>
+<td width="40%" style="font-size:11px;font-weight:bold;color:#555555;text-transform:uppercase;padding:8px 8px 6px 0;border-bottom:2px solid {{ noir }};">Organisation</td>
+<td width="44%" style="font-size:11px;font-weight:bold;color:#555555;text-transform:uppercase;padding:8px 8px 6px 0;border-bottom:2px solid {{ noir }};">Objet</td>
+<td width="16%" style="font-size:11px;font-weight:bold;color:#555555;text-transform:uppercase;padding:8px 0 6px 0;border-bottom:2px solid {{ noir }};">Fiche</td>
+</tr>
+{% for m in pertinents %}
+<tr>
+<td valign="top" style="padding:8px 8px 8px 0;border-bottom:1px solid #E3E3E3;"><b>{{ nom_court(m.client) }}</b><br><span style="font-size:11px;font-weight:bold;color:{{ orange_texte if m.interne else '#555555' }};">{{ "Démarche interne" if m.interne else firme_courte(m.firme) }}</span></td>
+<td valign="top" style="padding:8px 8px 8px 0;border-bottom:1px solid #E3E3E3;">{{ m.objet }}</td>
+<td valign="top" style="padding:8px 0;border-bottom:1px solid #E3E3E3;"><a href="{{ m.url }}" style="color:#0B57D0;">{{ m.numero }}</a></td>
+</tr>
+{% endfor %}
+</table>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top:12px;"><tr>
+{% for code, nom in vues[1:] %}
+<td style="padding-right:6px;"><a href="{{ lien(vue=code) }}" style="display:inline-block;border:1px solid #CCCCCC;border-radius:16px;padding:6px 12px;font-size:12px;color:{{ noir }};text-decoration:none;">{{ nom }} &rsaquo;</a></td>
+{% endfor %}
+</tr></table>
+</td></tr>
+
+{# Mises à jour #}
+{% if maj %}
+<tr><td style="padding:26px 28px 0 28px;">
+<div style="font-size:17px;font-weight:bold;border-bottom:1px solid #E3E3E3;padding-bottom:6px;">Mises à jour notables</div>
+{% for m in maj[:3] %}<div style="font-size:13px;padding-top:6px;"><b>{{ nom_court(m.client) }}</b> : {{ m.resume }}</div>
+{% endfor %}
+{% if r.mises_a_jour|length > 3 %}<div style="font-size:13px;color:#555555;padding-top:6px;">{{ r.mises_a_jour|length - 3 }} autres mises à jour sur la <a href="{{ lien(vue='tous') }}" style="color:#0B57D0;">page du relevé</a>.</div>{% endif %}
+</td></tr>
+{% endif %}
+
+{# Fin #}
+<tr><td style="padding:26px 28px 0 28px;">
+<div>En vous souhaitant une belle journée,</div>
+<div style="font-size:11px;color:#555555;padding-top:8px;">Source : Carrefour Lobby Québec, registre public des lobbyistes.{% if r.note_couverture %} {{ r.note_couverture }}{% endif %} <a href="{{ lien() }}" style="color:#0B57D0;">Page du relevé</a> · <a href="{{ base }}/export/{{ r.date_releve.isoformat() }}.csv" style="color:#0B57D0;">CSV</a> · <a href="{{ base }}/export/{{ r.date_releve.isoformat() }}.json" style="color:#0B57D0;">JSON</a></div>
+</td></tr>
+<tr><td style="padding-top:24px;"><img src="{{ base }}/static/tact-footer.png" width="750" height="113" alt="TACT : Montréal, Québec, Ottawa, Sherbrooke" style="display:block;border:0;width:750px;height:113px;"></td></tr>
+</table>
+</body>
+</html>
